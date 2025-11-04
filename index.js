@@ -28,6 +28,43 @@
 // console.log(swapElement([1, 22, 13, 4], 1, 3));
 
 
+//4-masala
+
+
+// function chastota(str) {
+//     let result = {}
+//     let array = str.split("")
+
+//     for (let i = 0; i < array.length; i++) {
+//         let harf = array[i].toLowerCase()
+//         if(harf === " ")continue
+//         let count = result[harf] || 0
+//         count++
+//         result[harf] = count
+        
+//     }
+//     return result
+// }
+// console.log(chastota("javascript"));
+
+
+
+//5-masala
+
+// function Anagram(str1,str2) {
+//    let text1 = str1.split("").sort().join()
+//    let text2 = str2.split("").sort().join()
+//     if(text1 === text2){
+//         return true
+//     }else{
+//         return false
+//     }
+   
+// }
+// console.log(Anagram("hello","world"));
+// console.log(Anagram("silent","listen"));
+// console.log(Anagram("hello","elolh"));
+
 
 
 //8-masala
@@ -85,5 +122,21 @@
 
 
 
+function maxSubArrSum(array) {
+   let maxSum = array.sort((a,b) => a-b)
+   let MaxSum = maxSum[0]
+   let result = []
+   for (let i = 0; i < array.length; i++) {
+    for (let j = i+1; j <= array.length; j++) {
+       let resultt = array.slice(i,j)
+       let yigindi = resultt.reduce((a,b) => a+b,0)
 
-
+       if(yigindi>MaxSum){
+MaxSum =  yigindi
+result = resultt
+       }
+    }
+   }
+    return result
+}
+console.log(maxSubArrSum([-2,1,-3,4,-1,2,1,-5,4]));
